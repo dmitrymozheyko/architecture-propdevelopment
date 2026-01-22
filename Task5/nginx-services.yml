@@ -1,0 +1,199 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: task5
+  labels:
+    kubernetes.io/metadata.name: task5
+spec:
+  finalizers:
+    - kubernetes
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-end
+  namespace: task5
+  labels:
+    app: front-end
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front-end
+  template:
+    metadata:
+      labels:
+        app: front-end
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources: {}
+          imagePullPolicy: IfNotPresent
+      restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-end-service
+  namespace: task5
+  labels:
+    app: front-end
+spec:
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 80
+  selector:
+    app: front-end
+  type: ClusterIP
+  ipFamilies:
+    - IPv4
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back-end-api
+  namespace: task5
+  labels:
+    app: back-end-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: back-end-api
+  template:
+    metadata:
+      labels:
+        app: back-end-api
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources: {}
+          imagePullPolicy: IfNotPresent
+      restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: back-end-api-service
+  namespace: task5
+  labels:
+    app: back-end-api
+spec:
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 80
+  selector:
+    app: back-end-api
+  type: ClusterIP
+  ipFamilies:
+    - IPv4
+
+---
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-front-end
+  namespace: task5
+  labels:
+    app: admin-front-end
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-front-end
+  template:
+    metadata:
+      labels:
+        app: admin-front-end
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources: {}
+          imagePullPolicy: IfNotPresent
+      restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-front-end-service
+  namespace: task5
+  labels:
+    app: admin-front-end
+spec:
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 80
+  selector:
+    app: admin-front-end
+  type: ClusterIP
+  ipFamilies:
+    - IPv4
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-back-end-api
+  namespace: task5
+  labels:
+    app: admin-back-end-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-back-end-api
+  template:
+    metadata:
+      labels:
+        app: admin-back-end-api
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources: {}
+          imagePullPolicy: IfNotPresent
+      restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-back-end-api-service
+  namespace: task5
+  labels:
+    app: admin-back-end-api
+spec:
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 80
+  selector:
+    app: admin-back-end-api
+  type: ClusterIP
+  ipFamilies:
+    - IPv4
